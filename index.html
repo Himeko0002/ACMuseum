@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mon musée Animal Crossing</title>
+<meta name="claude:search" content="Suivi de collection pour le musée d’Animal Crossing New Horizons : on coche les poissons, insectes, créatures marines, fossiles et œuvres d’art déjà donnés, avec progression par catégorie, recherche et sauvegarde dans le navigateur. Aspect doux et arrondi, vert musée et jaune.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e6f1ee;--card:#fff;--ink:#1d3733;--mute:#5d7a75;--acc:#2f7d6b;--gold:#f0b429;--line:#c9dcd7;--done:#d8f0e3;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13211f;--card:#1c302d;--ink:#e3f1ed;--mute:#8fb0aa;--acc:#5cc2a8;--gold:#f0b429;--line:#2e4743;--done:#21463c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#13211f;--card:#1c302d;--ink:#e3f1ed;--mute:#8fb0aa;--acc:#5cc2a8;--gold:#f0b429;--line:#2e4743;--done:#21463c;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Fredoka",ui-rounded,"Segoe UI",system-ui,sans-serif;line-height:1.4}
+main{max-width:920px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.9rem;margin:0 0 4px;font-weight:600}
+.sub{color:var(--mute);margin:0 0 18px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.tab{flex:0 0 auto;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:8px 14px;font:inherit;cursor:pointer;text-align:left}
+.tab b{display:block;font-weight:500}.tab small{color:var(--mute)}
+.tab[aria-selected=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:16px 0 6px}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+input[type=search],input[type=text],textarea{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 12px}
+input[type=search]{flex:1 1 180px}
+.seg{display:flex;border:2px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{border:0;background:var(--card);color:var(--ink);font:inherit;padding:8px 12px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;padding:0;margin:0;list-style:none}
+.item{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;user-select:none}
+.item:has(input:checked){background:var(--done);border-color:var(--acc)}
+.item:has(input:checked) span{text-decoration:line-through;text-decoration-color:var(--mute)}
+.item:has(input:focus-visible){outline:3px solid var(--gold)}
+.item input{width:20px;height:20px;accent-color:var(--acc);flex:none}
+.empty{color:var(--mute);padding:20px 0}
+button.b{font:inherit;border:2px solid var(--acc);background:transparent;color:var(--acc);border-radius:12px;padding:8px 14px;cursor:pointer}
+button.b:hover{background:var(--acc);color:#fff}
+details{margin-top:28px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+summary{cursor:pointer;font-weight:500}
+textarea{width:100%;min-height:90px;margin:10px 0;font-size:.8rem}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.msg{color:var(--mute);font-size:.9rem}
+body{background-image:radial-gradient(var(--line) 1.5px,transparent 1.5px);background-size:22px 22px}
+.hero{display:flex;gap:16px;align-items:center;background:linear-gradient(135deg,#2f7d6b,#3f9e8a 60%,#6cc3a5);color:#fff;border-radius:28px;padding:20px 22px;margin-bottom:18px;box-shadow:0 6px 0 rgba(0,0,0,.14)}
+.hero h1{font-size:2.2rem;margin:0}.hero .sub{color:rgba(255,255,255,.88);margin:2px 0 10px}
+.owl{font-size:3.4rem;background:rgba(255,255,255,.2);border-radius:50%;width:84px;height:84px;display:grid;place-items:center;flex:none}
+.total{display:inline-block;background:#fff;color:#1d3733;border-radius:99px;padding:3px 14px;font-weight:500;font-size:.95rem}
+.tab{border-radius:20px;padding:10px 16px;min-width:130px;box-shadow:0 3px 0 var(--line)}
+.tab em{font-style:normal;font-size:1.5rem;display:block}
+.tab u{display:block;height:6px;border-radius:9px;background:var(--line);margin-top:6px;overflow:hidden;text-decoration:none}
+.tab s{display:block;height:100%;background:var(--gold);text-decoration:none}
+.tab[aria-selected=true]{background:var(--acc);color:#fff;border-color:var(--acc);box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.tab[aria-selected=true] small{color:rgba(255,255,255,.85)}
+.bar{height:14px;border:2px solid var(--card)}
+.item{border-radius:18px;box-shadow:0 3px 0 var(--line);transition:transform .12s}
+.item:active{transform:translateY(2px);box-shadow:none}
+.item:has(input:checked){box-shadow:0 3px 0 var(--acc)}
+.item:has(input:checked) span::after{content:" ⭐";text-decoration:none;display:inline-block}
+.item input{border-radius:50%}
+.seg{border-radius:99px}.seg button{padding:8px 16px}
+@media (prefers-reduced-motion:reduce){.item,.bar i{transition:none}}
+@media (max-width:520px){.hero{padding:14px}.owl{width:60px;height:60px;font-size:2.4rem}.hero h1{font-size:1.7rem}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero"><div class="owl" aria-hidden="true">🦉</div><div><h1>Mon musée</h1><p class="sub">Coche ce que tu as déjà donné à Thibou. Tout est gardé sur cet appareil.</p><div class="total" id="total"></div></div></header>
+<div class="tabs" id="tabs" role="tablist"></div>
+<div class="bar"><i id="fill"></i></div>
+<div class="msg" id="count"></div>
+<div class="tools">
+<input type="search" id="q" placeholder="Rechercher…" aria-label="Rechercher">
+<div class="seg" id="seg"><button data-f="all" aria-pressed="true">Tout</button><button data-f="miss" aria-pressed="false">Manquants</button><button data-f="have" aria-pressed="false">Donnés</button></div>
+</div>
+<ul class="grid" id="grid"></ul>
+<p class="empty" id="empty" hidden>Rien à afficher avec ce filtre.</p>
+<div class="row"><input type="text" id="add" placeholder="Ajouter un objet à cette catégorie" aria-label="Nouvel objet" style="flex:1 1 220px"><button class="b" id="addb">Ajouter</button></div>
+<details>
+<summary>Sauvegarde et réinitialisation</summary>
+<p class="msg">Copie ce texte pour sauvegarder ta progression, ou colle-en un pour la restaurer (utile pour changer d’appareil).</p>
+<textarea id="exp" aria-label="Données"></textarea>
+<div class="row"><button class="b" id="imp">Restaurer depuis ce texte</button><button class="b" id="rst">Tout décocher</button><span class="msg" id="st"></span></div>
+</details>
+</main>
+<script>
+var D={
+fish:["Bouvière","Chevaine pâle","Carassin","Vandoise","Carpe","Koï","Poisson rouge","Télescope","Ranchu","Killi","Écrevisse","Tortue molle","Tortue serpentine","Têtard","Grenouille","Gobie d’eau douce","Loche","Poisson-chat","Tête de serpent géante","Crapet arlequin","Perche jaune","Black-bass","Tilapia","Brochet","Éperlan","Ayu","Saumon cerise","Omble","Truite dorée","Itou","Saumon","Saumon royal","Crabe chinois","Guppy","Poisson grignoteur","Scalaire","Combattant","Néon","Poisson arc-en-ciel","Piranha","Arowana","Dorado","Lépisosté","Arapaïma","Bichir","Esturgeon","Papillon de mer","Hippocampe","Poisson-clown","Chirurgien","Poisson-papillon","Napoléon","Rascasse volante","Poisson-globe","Poisson-ballon","Anchois","Chinchard","Dentex rayé","Bar","Vivaneau","Limande","Flet","Calmar","Murène","Anguille-ruban","Thon","Marlin bleu","Carangue géante","Mahi-mahi","Poisson-lune","Raie","Requin-scie","Requin-marteau","Grand requin blanc","Requin-baleine","Rémora","Baudroie","Régalec","Poisson-lunettes","Cœlacanthe"],
+bug:["Piéride commune","Papillon jaune","Papillon tigre","Paon-du-jour","Papillon bleu commun","Papillon cerf-volant","Grand mars changeant","Monarque","Empereur","Agrias","Ornithoptère de Brooke","Ornithoptère de la reine Alexandra","Phalène","Atlas","Uranie de Madagascar","Criquet","Criquet migrateur","Sauterelle des rizières","Sauterelle","Grillon","Grillon clochette","Mante religieuse","Mante orchidée","Abeille","Guêpe","Cigale brune","Cigale robuste","Cigale géante","Cigale de Walker","Cigale du soir","Mue de cigale","Libellule rouge","Libellule anax","Libellule à bandes","Demoiselle","Luciole","Courtilière","Gerris","Dytique","Punaise d’eau géante","Punaise","Punaise à face humaine","Coccinelle","Cicindèle","Bupreste","Scarabée violon","Longicorne des agrumes","Rosalie","Charançon bleu","Bousier","Géotrupe","Scarabée","Scarabée faux-bourdon","Goliath","Lucane scie","Lucane Miyama","Lucane géant","Lucane arc-en-ciel","Cyclommatus","Lucane doré","Lucane girafe","Dynaste à cornes","Atlas à cornes","Éléphant à cornes","Hercule à cornes","Phasme","Phyllie","Psyché","Fourmi","Bernard-l’ermite","Cloporte de mer","Mouche","Moustique","Puce","Escargot","Cloporte","Mille-pattes","Araignée","Tarentule","Scorpion"],
+sea:["Algue","Raisins de mer","Concombre de mer","Cochon de mer","Étoile de mer","Oursin","Oursin crayon","Anémone de mer","Méduse lunaire","Limace de mer","Huître perlière","Moule","Huître","Coquille Saint-Jacques","Buccin","Turbo","Ormeau","Bénitier géant","Nautile","Poulpe","Poulpe parapluie","Vampire des abysses","Calmar luciole","Crabe gazami","Crabe dormeur","Crabe des neiges","Crabe royal rouge","Balane","Araignée de mer","Crevette tigrée","Crevette douce","Crevette-mante","Langouste","Homard","Isopode géant","Limule","Ananas de mer","Anguille-jardin","Ver plat","Panier de Vénus"],
+fossil:["Acanthostéga","Ambre","Ammonite","Anomalocaris","Ankylosaure","Archéoptéryx","Archélon","Australopithèque","Brachiosaure","Coprolithe","Deinonychus","Dimétrodon","Empreinte de dinosaure","Diplodocus","Dunkleosteus","Eusthénoptéron","Iguanodon","Juramaïa","Mammouth","Mégacérops","Myllokunmingia","Ophthalmosaure","Pachycéphalosaure","Parasaurolophus","Plésiosaure","Ptéranodon","Quetzalcoatlus","Tigre à dents de sabre","Dent de requin","Spinosaure","Stégosaure","Tricératops","Trilobite","Tyrannosaure"],
+art:[]};
+var C=[["fish","Poissons"],["bug","Insectes"],["sea","Créatures marines"],["fossil","Fossiles"],["art","Œuvres d’art"]];
+(function(){var P={"Ankylosaure":"crâne,torse,queue","Archélon":"crâne,queue","Brachiosaure":"crâne,poitrine,bassin,queue","Deinonychus":"torse,queue","Dimétrodon":"crâne,torse","Diplodocus":"crâne,cou,poitrine,bassin,queue,bout de queue","Iguanodon":"crâne,torse,queue","Mammouth":"crâne,torse","Mégacérops":"crâne,torse,queue","Pachycéphalosaure":"crâne,torse,queue","Parasaurolophus":"crâne,torse,queue","Plésiosaure":"crâne,torse,queue","Ptéranodon":"crâne,aile droite,aile gauche","Quetzalcoatlus":"torse,aile droite,aile gauche","Tigre à dents de sabre":"crâne,queue","Spinosaure":"crâne,torse,queue","Stégosaure":"crâne,torse,queue","Tricératops":"crâne,torse,queue","Tyrannosaure":"crâne,torse,queue"};
+var one=["Acanthostéga","Ambre","Ammonite","Anomalocaris","Archéoptéryx","Australopithèque","Coprolithe","Empreinte de dinosaure","Dunkleosteus","Eusthénoptéron","Juramaïa","Myllokunmingia","Ophthalmosaure","Dent de requin","Trilobite"],f=one.slice();
+Object.keys(P).forEach(function(k){P[k].split(",").forEach(function(p){f.push(k+" ("+p+")")})});
+D.fossil=f.sort(function(a,b){return a.localeCompare(b,"fr")});
+var t="Académique,Admirable,Basique,Calme,Commun,Détaillé,Dynamique,Célèbre,Fleuri,Lumineux,Gracieux,Joyeux,Lunatique,Émouvant,Mystérieux,Agréable,Parfait,Convenable,Pittoresque,Effrayant,Paysager,Serein,Naufragé,Solennel,Scintillant,Chaleureux,Mélancolique,Digne".split(",").map(function(n){return "Tableau "+n.toLowerCase()});
+var s="ancienne,belle,galante,célèbre,grande,maternelle,mystique,robuste,vaillante,guerrière,admirable,informative".split(",").map(function(n){return "Statue "+n});
+D.fossil=D.fossil.filter(function(n){return n!=="Ophthalmosaure"&&n!=="Ptéranodon (crâne)"}).concat(["Ophtalmosaure (crâne)","Ophtalmosaure (corps)","Mandibule d’hélicoprion","Ptéranodon (corps)"]).sort(function(a,b){return a.localeCompare(b,"fr")});
+D.art="Toile sauvage (partie gauche),Toile sauvage (partie droite),Sculpture déterminée,Sculpture mystérieuse,Sculpture singulière,Statue athlétique,Statue féminine,Statue guerrière,Statue héroïque,Statue imposante,Statue majestueuse,Statue maternelle,Statue pensive,Statuette antique,Tablette édifiante,Toile académique,Toile apaisante,Toile austère,Toile célèbre,Toile charmante,Toile classique,Toile commune,Toile crépusculaire,Toile déferlante,Toile détaillée,Toile effrayante,Toile émouvante,Toile florale,Toile gracieuse,Toile hivernale,Toile incroyable,Toile magnifique,Toile nacrée,Toile parfaite,Toile potagère,Toile précieuse,Toile puissante,Toile radieuse,Toile royale,Toile scintillante,Toile solennelle,Toile ténébreuse,Toile tragique".split(",")})();
+var IC={fish:"🐟",bug:"🦋",sea:"🐙",fossil:"🦴",art:"🖼️"};
+var K="acnh-musee-v1",S={ck:{},cu:{}},cat="fish",flt="all";
+function load(){try{var r=localStorage.getItem(K);if(r){var o=JSON.parse(r);S.ck=o.ck||{};S.cu=o.cu||{}}}catch(e){}}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}$("exp").value=JSON.stringify(S)}
+function $(i){return document.getElementById(i)}
+function list(c){return D[c].concat(S.cu[c]||[])}
+function done(c){return list(c).filter(function(n){return S.ck[c+":"+n]}).length}
+function tabs(){var t=$("tabs");t.innerHTML="";var T=0,N=0;C.forEach(function(x){T+=done(x[0]);N+=list(x[0]).length});$("total").textContent=T+" / "+N+" objets au musée";C.forEach(function(x){var b=document.createElement("button");b.className="tab";b.setAttribute("role","tab");b.setAttribute("aria-selected",x[0]==cat);var l=list(x[0]).length;b.innerHTML="<em></em><b></b><small>"+done(x[0])+" / "+l+"</small><u><s style='width:"+(l?done(x[0])/l*100:0)+"%'></s></u>";b.children[0].textContent=IC[x[0]];b.children[1].textContent=x[1];b.onclick=function(){cat=x[0];render()};t.appendChild(b)})}
+function render(){
+tabs();var all=list(cat),d=done(cat),q=$("q").value.trim().toLowerCase();
+$("fill").style.width=(all.length?d/all.length*100:0)+"%";
+$("count").textContent=d+" sur "+all.length+" donnés"+(all.length&&d==all.length?" — catégorie complète !":"");
+var g=$("grid");g.innerHTML="";var n=0;
+all.forEach(function(name){var k=cat+":"+name,has=!!S.ck[k];
+if(q&&name.toLowerCase().indexOf(q)<0)return;if(flt=="miss"&&has)return;if(flt=="have"&&!has)return;n++;
+var li=document.createElement("li"),lb=document.createElement("label"),i=document.createElement("input"),s=document.createElement("span");
+lb.className="item";i.type="checkbox";i.checked=has;s.textContent=name;
+i.onchange=function(){if(i.checked)S.ck[k]=1;else delete S.ck[k];save();if(flt=="all"&&!q){tabs();$("fill").style.width=(done(cat)/list(cat).length*100)+"%";$("count").textContent=done(cat)+" sur "+list(cat).length+" donnés"}else render()};
+lb.appendChild(i);lb.appendChild(s);li.appendChild(lb);g.appendChild(li)});
+$("empty").hidden=n>0;
+if(!all.length)$("empty").textContent="Cette catégorie est vide : ajoute tes objets avec le champ ci-dessous.";else $("empty").textContent="Rien à afficher avec ce filtre."}
+$("q").oninput=render;
+$("seg").onclick=function(e){var f=e.target.dataset&&e.target.dataset.f;if(!f)return;flt=f;[].forEach.call($("seg").children,function(b){b.setAttribute("aria-pressed",b.dataset.f==f)});render()};
+function add(){var v=$("add").value.trim();if(!v)return;if(list(cat).some(function(x){return x.toLowerCase()==v.toLowerCase()}))return;(S.cu[cat]=S.cu[cat]||[]).push(v);$("add").value="";save();render()}
+$("addb").onclick=add;$("add").onkeydown=function(e){if(e.key=="Enter")add()};
+$("imp").onclick=function(){try{var o=JSON.parse($("exp").value);if(!o||typeof o.ck!="object")throw 0;S.ck=o.ck;S.cu=o.cu||{};save();render();$("st").textContent="Restauré."}catch(e){$("st").textContent="Texte invalide : colle la sauvegarde complète."}};
+$("rst").onclick=function(){if($("rst").dataset.sure){S.ck={};delete $("rst").dataset.sure;$("rst").textContent="Tout décocher";save();render()}else{$("rst").dataset.sure=1;$("rst").textContent="Confirmer : tout décocher ?";setTimeout(function(){delete $("rst").dataset.sure;$("rst").textContent="Tout décocher"},4000)}};
+load();$("exp").value=JSON.stringify(S);render();
+</script>
+</body>
+</html>
